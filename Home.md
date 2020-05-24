@@ -7,3 +7,8 @@ One issue that most, if not all, musicians face is the fact that performing in f
 The goal of this project is to attempt to simulate, as realistically as possible, the experience of _performing_. This repo/wiki is primarily focused on answering the question:
 
 **How do we generate musical accompaniment in real-time according to a player's musical interpretations?**
+
+The system, at minimum, must be able to play accompaniment while adhering to the following.
+1. Speed up and slow down according to a player's tempo
+2. Handle intonation/pitch errors 
+3. If a player skips or repeats a section, the system must be able to quickly determine the player's new location in the score.

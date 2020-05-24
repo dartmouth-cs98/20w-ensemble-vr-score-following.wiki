@@ -1,4 +1,4 @@
-# Ensemble-VR Score Following
+# EnsembleVR Score Following
 
 Welcome to the documentation for the score-Following component of **EnsembleVR**. EnsembleVR is a virtual reality application built using `Unity3D` for the Oculus Quest. To learn more about the Unity3D portion of the application, please check out the other repo [here](https://github.com/dartmouth-cs98/20w-ensemble)
 

@@ -1,4 +1,4 @@
-## Problem Statement
+## Score Following as a Research Problem
 
 According to Wikipedia,
 

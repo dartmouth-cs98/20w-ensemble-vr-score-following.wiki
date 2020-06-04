@@ -6,6 +6,8 @@ One of the things that gives an instrument it's unique sound is the combination 
 
 We begin by taking a `Constant Q-Transform`, and then turning it into a `chroma vector`. This ultimately gives us, at each frame, a 12-dimensional feature vector that tells us how much of each pitch class _(C, C#, D,..., A#, B)_ is present in the signal. 
 
+<img src="https://imgur.com/jGEKDyM.png" alt="drawing" width="700"/>
+
 ### Constant Q-Transform
 
 The _[Constant Q-Transform](http://academics.wellesley.edu/Physics/brown/pubs/cq1stPaper.pdf)_ (CQT) is a variation of the Fast Fourier Transform (FFT). Even though it is more computationally expensive to calculate, the CQT does provide several nice benefits over the FFT when it comes to musical data. 

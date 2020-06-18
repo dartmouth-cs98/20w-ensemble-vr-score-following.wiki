@@ -40,7 +40,33 @@ _Image from [[1]](https://arxiv.org/pdf/1512.07748.pdf)_
 
 The above picture shows the different transition probabilities in the model. Figuring out transition probabilities comes down to basic probability. Starting from a bottom state, the probability of arriving at another bottom state is equal to the product of all the intermediary transitions we need to take i.e. exiting the bottom states, transitioning to the target top state from our current top state, and finally the initial probability (generally 1) of arriving at our target bottom state.
 
+### Determining Location
+
+Once we know how to determine individual emissions and transitions, we can easily build up the emission and transition matrices for the whole piece. Now, we can use the [forward algorithm](https://en.wikipedia.org/wiki/Forward_algorithm) to determine what is the state that we are most likely on right now given our previous observations.
+
 
 ### Vectorizing and Optimizations
+
+One of the most difficult aspects about this project is the fact that the code must operate in real time, as it's extremely frustrating to play with an accompanist that doesn't come in on time. 
+
+This isn't a time limit backed by research in how fast the human ear can react, but I set a goal for the system to be able to process the previous frame before a new observation comes in. Since I'm recording at around 19-20 frames per second, this comes out to less than 50ms per frame. This I felt was an acceptable tempo that was fast enough to produce real-time accompaniment. 
+
+There were two things that caused my initial implementation to be extremely slow. 
+* First and most importantly, I did not vectorize _everything_ I could as I initially thought it was impossible. I overcame this with some fancy neighborhood indexing and preprocessing.
+* Second, the heaviest mathematical computation came when evaluating the multivariate normal pdf for emission probability calculations.
+    * With a break state, the forward algorithm can compute the current belief state in linear time with respect to the number of events in our score. For any non-toy example score, there might be anywhere from 1000 to 10000 musical events in a score, or even more. So for each additional event, I must calculate the multivariate normal pdf 13 times (12 pitches + silence). Initially, I used scipy's multivariate normal pdf function. However, I found after running a profiler that it was extremely slow. So, I decided to do a reimplementation of the multivariate normal pdf. 
+
+![profiler](https://i.imgur.com/Z74X8m2.png)
+
+```python
+ @staticmethod
+ def multivariate_norm_pdf(x, mu, det, inv):
+     k = x.shape[-1]
+     den = np.sqrt((2 * np.pi) ** k * det)
+     np.subtract(x, mu, x)
+     return np.squeeze(np.exp(-x[..., None, :] @ inv @ x[..., None] / 2)) / den
+```
+The reason that this is faster is because I get to assume some very nice properties about the covariance matrices as I know that it is diagonal and non-singular. Additionally, I can preprocess the inverses and determinants so I don't have to repeatedly calculate a matrix inverse. This is something that the developers at `scipy` can't assume.
+
 
 

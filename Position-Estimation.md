@@ -52,7 +52,7 @@ One of the most difficult aspects about this project is the fact that the code m
 This isn't a time limit backed by research in how fast the human ear can react, but I set a goal for the system to be able to process the previous frame before a new observation comes in. Since I'm recording at around 19-20 frames per second, this comes out to less than 50ms per frame. This I felt was an acceptable tempo that was fast enough to produce real-time accompaniment. 
 
 There were two things that caused my initial implementation to be extremely slow. 
-* First and most importantly, I did not vectorize _everything_ I could as I initially thought it was impossible. I overcame this with some fancy neighborhood indexing and preprocessing.
+* First and most importantly, I did not vectorize _everything_ I could as I initially thought it was impossible, especially since some of the matrices that we're working with have four dimensions. I overcame this with some fancy neighborhood indexing and preprocessing.
 * Second, the heaviest mathematical computation came when evaluating the multivariate normal pdf for emission probability calculations.
     * With a break state, the forward algorithm can compute the current belief state in linear time with respect to the number of events in our score. For any non-toy example score, there might be anywhere from 1000 to 10000 musical events in a score, or even more. So for each additional event, I must calculate the multivariate normal pdf 13 times (12 pitches + silence). Initially, I used scipy's multivariate normal pdf function. However, I found after running a profiler that it was extremely slow. So, I decided to do a reimplementation of the multivariate normal pdf. 
 

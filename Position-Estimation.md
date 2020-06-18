@@ -12,4 +12,4 @@ Below is a simple diagram representing the different layers of the hhmm.
 
 ### Emission Probabilities
 
-At a given bottom state, there is some probability of observing some sound. This is given to us through the audio preprocessing step as a 12-dimensional column vector. This means that the emission probability
+At a given bottom state, there is some probability of observing some pitch. This is given to us through the audio preprocessing step as a 12-dimensional column vector. 

@@ -41,4 +41,6 @@ _Image from [[1]](https://arxiv.org/pdf/1512.07748.pdf)_
 The above picture shows the different transition probabilities in the model. Figuring out transition probabilities comes down to basic probability. Starting from a bottom state, the probability of arriving at another bottom state is equal to the product of all the intermediary transitions we need to take i.e. exiting the bottom states, transitioning to the target top state from our current top state, and finally the initial probability (generally 1) of arriving at our target bottom state.
 
 
+### Vectorizing and Optimizations
+
 

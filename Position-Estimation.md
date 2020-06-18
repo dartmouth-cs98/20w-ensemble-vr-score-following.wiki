@@ -12,4 +12,6 @@ Below is a simple diagram representing the different layers of the hhmm.
 
 ### Emission Probabilities
 
-At a given bottom state, there is some probability of observing some pitch. This is given to us through the audio preprocessing step as a 12-dimensional column vector. 
+At a given bottom state, there is some probability of observing some pitch. This is given to us through the audio preprocessing step as a 12-dimensional column vector. Just a reminder that the "12" comes from the fact that we normalize the Constant Q transform, eliminating octave differences and only consider the 12 pitches in an octave. We make the assumption that the normalized CQTs follow a 12-dimensional normal distribution.
+
+Therefore, for each pitch, the emission probability for a bottom state is equal to the sum of the probability that 

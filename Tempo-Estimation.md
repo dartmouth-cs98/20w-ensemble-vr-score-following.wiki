@@ -57,4 +57,4 @@ Once we have this, we can simply calculate the correct self-loop probability tha
 
 ![self-loop calc](https://latex.codecogs.com/gif.latex?a^i_{0,0}&space;=&space;1&space;-&space;\frac{SystemTempo}{RecordingSpeed})
 
-_This was done in a [Jupyter Notebook](https://github.com/dartmouth-cs98/20w-ensemble-vr-score-following/wiki/Tempo-Estimation/_edit) that was later deleted from the repo_
+_This was done in a [Jupyter Notebook](https://github.com/dartmouth-cs98/20w-ensemble-vr-score-following/blob/b768813fab85beaff358b8647ea781cf50b78d68/src/scripts/fit_curve.ipynb) that was later deleted from the repo_

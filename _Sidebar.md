@@ -1,5 +1,5 @@
 # Introduction
-
+* [Home](https://github.com/dartmouth-cs98/20w-ensemble-vr-score-following/wiki)
 * [Related Works](https://github.com/dartmouth-cs98/20w-ensemble-vr-score-following/wiki/Related-Works)
 * [System Design](https://github.com/dartmouth-cs98/20w-ensemble-vr-score-following/wiki/System-Design)
 

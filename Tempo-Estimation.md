@@ -1,8 +1,12 @@
 ## Kalman Filters
 
+A [Kalman Filter](https://en.wikipedia.org/wiki/Kalman_filter) is an algorithm that provides estimates of an unknown variable, in our case tempo, given noisy measurements observed over time.
 
+We can find these estimates whenever our user decides to change pitches, since we know from the score how long a note is supposed to last. If the player changes too early or too late, we can compute the tempo at which the player played the previous note. Using this previous note tempo as an observation into the Kalman filter, we can quickly determine the estimate of the true tempo that the player is playing at.
 
+Below is a graph that shows the Kalman Filter following along to some observed tempos. As you can see, it does a pretty good job following along to the trend. 
 
+<img src="https://i.imgur.com/Wfiammf.png" alt="alt text" width="500" height="400">
 
 ## Note Lengths
 

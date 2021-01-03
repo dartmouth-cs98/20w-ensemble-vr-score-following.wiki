@@ -4,7 +4,7 @@ Welcome to the documentation for the score-Following component of **EnsembleVR**
 
 ![concert hall](https://i.imgur.com/0i7x2Tn.png)
 
-Performing in front of a live audience on-stage is a completely different from practicing alone in your own home. For music that requires accompaniment / other musicians, it's often difficult to play with the full accompaniment. For example, unless you're a famous musician, an average casual musician would never have the chance to solo with a live, full orchestra. You could play along to a recording, but that's not nearly as satisfying as playing with a live orchestra that adapts to you.
+Performing in front of a live audience on-stage is completely different from practicing alone in your own home. For music that requires accompaniment / other musicians, it's often difficult to play with the full accompaniment. For example, unless you're a famous musician, an average casual musician would never have the chance to solo with a live, full orchestra. You could play along to a recording, but that's not nearly as satisfying as playing with a live orchestra that adapts to you.
 
 The goal of this project is to attempt to simulate, as realistically as possible, the experience of _performing_. This repo/wiki is primarily focused on answering the question:
 
